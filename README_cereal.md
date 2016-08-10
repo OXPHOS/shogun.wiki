@@ -83,7 +83,7 @@ The serialization framework has two components:
         PT_CHAR_TYPE,
         PT_INT_8,
         PT_UINT_8,
-        PT_INT1_6,
+        PT_INT_16,
         PT_UINT_16,
         PT_INT_32,
         PT_UINT_32,
