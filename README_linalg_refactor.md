@@ -24,16 +24,34 @@ Shogun's **internal linear algebra library** (will be referred as `linalg` herei
 #### Setting `linalg` backend
 Users can switch between `linalg` backends via global variable `sg_linalg`.
 - Shogun uses `Eigen3` backend as default linear algebra backend.
-- `ViennaCL`(GPU) backend can be enabled by assigning new `ViennaCL` backend class to `sg_linalg`
+- Enabling of GPU backend allows the data transfer between CPU and GPU, as well as the operations on GPU. `ViennaCL`(GPU) backend can be enabled by assigning new `ViennaCL` backend class to `sg_linalg` or canceled by:
+```
+   sg_linalg->set_gpu_backend(new LinalgBackendViennaCL());
+   sg_linalg->set_gpu_backend(nullptr);
+```
 
-  `sg_linalg->set_gpu_backend(new LinalgBackendViennaCL());`
+- Though backends can be extended, only one CPU backend and one GPU backend are allowed to be registered each time. 
 
-  or canceled
+#### Using `linalg` operations
+`linalg` library works for both `SGVectors` and `SGMatrices`. The operations can be called by:
 
-  `sg_linalg->set_gpu_backend(nullptr);`
+```
+#include <shogun/mathematics/linalg/LinalgNamespace.h>
+shogun::linalg::operation(args)`
+```
 
-  Enabling of GPU backend allows the data transfer between CPU and GPU, as well as the operations on GPU.
+- To use `linalg` operations on GPU data (vectors or matrices) and transfer data between GPU, one can call `to_gpu` and `from_gpu` methods. The methods return results as new instances.
 
+  ```
+  auto result = linalg::to_gpu(arg)
+  auto result = linalg::from_gpu(arg_on_gpu)
+  ```
+- The `to_gpu` method will return the original CPU vector or matrix if no GPU backend is available. The `from_gpu` method will return the input argument if it is already on CPU and raise error if no GPU backend is available anymore.
 
-Though backends can be extended, only one CPU backend and one GPU backend are allowed to be registered each time. 
+- The status of data can be checked by: `data.on_gpu()`. `True` means the data is on GPU and `false` means the data is on CPU.
 
+- The operations will be carried out on GPU __only if__ the data passed to the operations are on GPU __and__ GPU backend is registered: `sg_linalg->get_gpu_backend() == true`. The `linalg` will be conducted on CPU if the data is on CPU.
+
+- `linalg` will report errors if the data is on GPU but no GPU backend is available anymore. Also errors will occur when an operation requires multiple inputs but the inputs are not on the same backend. 
+
+- An warning will be generated if an operation is not available on specific backend.
