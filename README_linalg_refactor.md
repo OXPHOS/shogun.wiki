@@ -55,3 +55,23 @@ shogun::linalg::operation(args)`
 - `linalg` will report errors if the data is on GPU but no GPU backend is available anymore. Also errors will occur when an operation requires multiple inputs but the inputs are not on the same backend. 
 
 - An warning will be generated if an operation is not available on specific backend.
+
+### For `linalg` developers
+The structure of `linalg` consists of three groups of components:
+- The interface that decides which backend to use for each operation (`LinalgNameSpace.h`)
+- The structure serves as interface of backend libraries (`GPUMemory*.h`)
+- The operation implementations in each backend (`LinalgBackend*.h`). 
+
+
+#### Understanding operation interface `LinalgNameSpace.h`
+
+#### Understanding backend interfaces
+
+#### Understanding operation implementations of different backends
+`LinalgBackendBase` is the base class for operations on all different backends. The macros in `LinalgBackendBase` defined the `linalg` operations and data transfer operations available in at least one backend.
+
+`LinalgBackendEigen` is the `LinalgBackendBase` derived class with specific
+
+and `LinalgBackendViennaCL*` provide the specific implementations of linear algebra operations with `Eigen3` library and `ViennaCL` library. 
+
+`LinalgBackendBase` and `LinalgBackendGPU` are the interfaces for operations on all different backends and all different GPU backends respectively.
