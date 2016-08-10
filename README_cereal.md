@@ -1,3 +1,18 @@
+## SHOGUN `Cereal` serialization framework
+
+### Table of Contents
+
+- [Motivation](#motivation)
+- [For SHOGUN developers](#For SHOGUN developers)
+- [For serialization framework developers] (#For serialization framework developers)
+  - [Serialization interface] (#Serialization interface)
+  - [Serialization methods in `SGObject`] (#Serialization methods in `SGObject`)
+  - [Serialization methods in `Any`] (#Serialization methods in `Any`)
+  - [Serialization methods in `SGVector`, `SGMatirx` and `SGReferencedData`] (#Serialization methods in `SGVector`, `SGMatirx` and `SGReferencedData`)
+
+
+
+
 ### Motivation
 
 [`Cereal`](http://uscilab.github.io/cereal/) is a header-only C++11 serialization library that is fast, light-weight, and easy to extend. 
