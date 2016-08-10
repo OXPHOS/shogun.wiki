@@ -6,7 +6,7 @@ The `Cereal` serialization framework in SHOGUN uses the new tag parameter framew
 
 ### For SHOGUN developers
 
-- `Cereal` serialization library is an required package to build SHOGUN. If no `Cereal` is found, `SHOGUN` will automatically download the library to `third_party/`.
+- `Cereal` serialization library is required for SHOGUN compilation. If no `Cereal` is found, SHOGUN will automatically download the library to `third_party/`.
 
 - SHOGUN now supports the serialization of data into 3 formats: binary, XML, and JSON archives. The 3 pairs of save/load methods can be called by:
 ```
@@ -53,32 +53,32 @@ The serialization framework has two components:
 - Namespace `serial` and object `serial::DataType m_datatype` in `Any.h` save and convert the data type of the value of parameters in `Any` constructors into `Enum`.
 
 ```
-	enum EnumContainerType
-	{
-		CT_UNDEFINED,
-		CT_PRIMITIVE,
-		CT_SGVECTOR,
-		CT_SGMATRIX
-	};
+    enum EnumContainerType
+    {
+        CT_UNDEFINED,
+        CT_PRIMITIVE,
+        CT_SGVECTOR,
+        CT_SGMATRIX
+    };
 
-        enum EnumPrimitiveType
-        {
-                PT_UNDEFINED,
-                PT_BOOL_TYPE,
-                PT_CHAR_TYPE,
-                PT_INT_8,
-                PT_UINT_8,
-                PT_INT1_6,
-                PT_UINT_16,
-                PT_INT_32,
-                PT_UINT_32,
-                PT_INT_64,
-                PT_UINT_64,
-                PT_FLOAT_32,
-                PT_FLOAT_64,
-                PT_FLOAT_MAX,
-                PT_COMPLEX_128,
-        };
+    enum EnumPrimitiveType
+    {
+        PT_UNDEFINED,
+        PT_BOOL_TYPE,
+        PT_CHAR_TYPE,
+        PT_INT_8,
+        PT_UINT_8,
+        PT_INT1_6,
+        PT_UINT_16,
+        PT_INT_32,
+        PT_UINT_32,
+        PT_INT_64,
+        PT_UINT_64,
+        PT_FLOAT_32,
+        PT_FLOAT_64,
+        PT_FLOAT_MAX,
+        PT_COMPLEX_128,
+    };
 ```
 
 - `Cereal_save()` together with `cereal_save_helper()` methods cast the object `storage` to its input type and archives the value.
@@ -91,7 +91,7 @@ Both `SGVector` and `SGMatirx` are derived from `SGReferencedData` class.
 
 - `SGReferencedData` archives whether `ref_counting` is on by saving `true`/`false`, and the `ref_counting` value if `m_refcount != NULL`, i.e. `ref_counting` is on.
 
-- `SGVector` and `SGMatrix` archives `SG_REF` value by calling base class load/save methods: `cereal::base_class<SGReferencedData>(this)` (Introduced [here](http://uscilab.github.io/cereal/inheritance.html)).
+- `SGVector` and `SGMatrix` archives `SG_REF` value by calling base class load/save methods: `cereal::base_class<SGReferencedData>(this)` ([Introduction](http://uscilab.github.io/cereal/inheritance.html)).
 For `SGVector`, length and vector values are archived, while for `SGMatrix`, row number, column number, and matrix values in `T* matrix` are archived. Data of `complex128_t` type is casted to `float64_t` type before archiving.
 
 
