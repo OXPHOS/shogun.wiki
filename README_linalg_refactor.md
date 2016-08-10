@@ -1,3 +1,15 @@
+### Table of Contents
+
+- [Motivation](#motivation)
+- [For SHOGUN developers](#For SHOGUN developers)
+  - [Setting `linalg` backend] (# Setting `linalg` backend)
+  - [Using `linalg` operations] (# Using `linalg` operations)
+- [For `linalg` developers] (#For `linalg` developers)
+  - [Understanding operation interface `LinalgNameSpace.h`] (#Understanding operation interface `LinalgNameSpace.h`)
+  - [Understanding backend interfaces] (#Understanding backend interfaces)
+  - [Understanding operation implementations of different backends] (#Understanding operation implementations of different backends)
+  - [Extend external libraries] (#Extend external libraries)
+
 ### Motivation
 
 Linear algebra operations form the backbone for most of the computation components in any Machine Learning library. However, writing all of the required linear algebra operations from scratch is rather redundant and undesired, especially when we have some excellent open source alternatives. In Shogun, we prefer
