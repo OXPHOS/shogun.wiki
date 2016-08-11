@@ -1,6 +1,6 @@
 ## SHOGUN `Cereal` serialization framework
 
-### Table of Contents
+#### Table of Contents
 
 - [Motivation](#motivation)
 - [For SHOGUN developers](#For SHOGUN developers)
@@ -9,9 +9,6 @@
   - [Serialization methods in `SGObject`] (#Serialization methods in `SGObject`)
   - [Serialization methods in `Any`] (#Serialization methods in `Any`)
   - [Serialization methods in `SGVector`, `SGMatirx` and `SGReferencedData`] (#Serialization methods in `SGVector`, `SGMatirx` and `SGReferencedData`)
-
-
-
 
 ### Motivation
 
