@@ -1,4 +1,6 @@
-### Table of Contents
+## Internal linear algebra library
+
+#### Table of Contents
 
 - [Motivation](#motivation)
 - [For SHOGUN developers](#For SHOGUN developers)
