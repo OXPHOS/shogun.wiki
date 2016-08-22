@@ -1,4 +1,4 @@
-##The Shogun Detox – GSoC 2016 Final Report
+##GSoC 2016 Final Report - The Shogun Detox
 ####Name: Pan Deng
 ####Organization: Shogun
 
@@ -8,6 +8,7 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
 ### Table of Contents
 - [Refactor linear algebra library](#refactor-linear-algebra-library)
 - [Refactor serialization framework](#refactor-serialization-framework)
+  - [Motivation](#motivation)
 - [Add cookbook for Shogun](#add-cookbook-for-shogun)
   - [Motivation](#motivation)
   - [Results](#results)
@@ -18,7 +19,7 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
 ### Refactor linear algebra library
 
 ### Refactor serialization framework
-
+#### Motivation
 ### Add cookbook for Shogun
 
 #### Motivation
