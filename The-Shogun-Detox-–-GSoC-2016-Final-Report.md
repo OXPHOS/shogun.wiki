@@ -8,49 +8,90 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
 ### Table of Contents
 - [Refactor linear algebra library](#refactor-linear-algebra-library)
 - [Refactor serialization framework](#refactor-serialization-framework)
-- [Add cookbooks for Shogun](#add-cookbooks-for-Shogun)
+- [Add cookbook for Shogun](#add-cookbook-for-shogun)
+  - [Motivation](#motivation)
+  - [Results](#results)
+  - [Future work](#future-work)
 - [Other contributions](#other-contributions)
-- [Appendix: timeline](#appendix:-timeline)
+- [Appendix: timeline](#appendix-timeline)
 
 ### Refactor linear algebra library
 
 ### Refactor serialization framework
 
-### Add cookbooks for Shogun
+### Add cookbook for Shogun
+
+#### Motivation
+
+To illustrate Shogun's functions to the users, I worked on the Shogun cookbook project, writing API examples that cover major Shogun machine learning algorithms in all target languages with Shogun's meta language and a sphinx-based API documentation system. The goal is to have a cookbook with all algorithms in Shogun, and the current one looks like [this](http://shogun.ml/cookbook/latest/).
+
+#### Results
+
+I submitted the following cookbook pages with integration test datasets:
+
+| Cookbook page PR | Test dataset PR | Descriptions                |
+|:---------------- |:--------------- |:--------------------------- |
+| **Clustering**                                                       |
+| [3183](https://github.com/shogun-toolbox/shogun/pull/3183)| [91](https://github.com/shogun-toolbox/shogun-data/pull/91), [94](https://github.com/shogun-toolbox/shogun-data/pull/94), [101](https://github.com/shogun-toolbox/shogun-data/pull/101) | K-means clustering          |
+| [3207](https://github.com/shogun-toolbox/shogun/pull/3207)| [87](https://github.com/shogun-toolbox/shogun-data/pull/87) | Hierarchical clustering     |
+| **Binary classifiers**                                               |
+| -                | [105](https://github.com/shogun-toolbox/shogun-data/pull/105) | Linear SVM     |
+| **Multi-class classifiers**                                               |
+| [3208](https://github.com/shogun-toolbox/shogun/pull/3208)| [89](https://github.com/shogun-toolbox/shogun-data/pull/89), [93](https://github.com/shogun-toolbox/shogun-data/pull/93)| Quadratic discriminant analysis     |
+| [3242](https://github.com/shogun-toolbox/shogun/pull/3242)| [97](https://github.com/shogun-toolbox/shogun-data/pull/97) | Multi-class linear machine |
+| [3244](https://github.com/shogun-toolbox/shogun/pull/3244)| [95](https://github.com/shogun-toolbox/shogun-data/pull/95) | Multi-class logistic regression     |
+| [3280](https://github.com/shogun-toolbox/shogun/pull/3280), [3296](https://github.com/shogun-toolbox/shogun/pull/3296)| [98](https://github.com/shogun-toolbox/shogun-data/pull/98) | ECOC random |
+| [3286](https://github.com/shogun-toolbox/shogun/pull/3286)| [100](https://github.com/shogun-toolbox/shogun-data/pull/100) | Relaxed tree classifier     |
+| [3287](https://github.com/shogun-toolbox/shogun/pull/3287), [3318](https://github.com/shogun-toolbox/shogun/pull/3318)| [103](https://github.com/shogun-toolbox/shogun-data/pull/103) | Shareboost classifier  |
+| [3326](https://github.com/shogun-toolbox/shogun/pull/3326)| [112](https://github.com/shogun-toolbox/shogun-data/pull/112) | Multi-class LDA     |
+| **Gaussian processes**                                               |
+| [3311](https://github.com/shogun-toolbox/shogun/pull/3311)| [108](https://github.com/shogun-toolbox/shogun-data/pull/108) | Gaussian process classifier |
+
+I also refactored the structure of the cookbook with PRs: [#3297](https://github.com/shogun-toolbox/shogun/pull/3397), [#104](https://github.com/shogun-toolbox/shogun-data/pull/104)
+
+#### Future work
+
+Finish the two undergoing cookbook pages: CHAID tree classifier ([#3303](https://github.com/shogun-toolbox/shogun/pull/3303), dataset [#119](https://github.com/shogun-toolbox/shogun-data/pull/119)) and CARTree classifier ([#3282](https://github.com/shogun-toolbox/shogun/pull/3282), dataset [#120](https://github.com/shogun-toolbox/shogun-data/pull/120)). The two examples can be translated to C++ from meta-language and generate the correct results, while fail JAVA and some other languages. I am still looking into the reason for the failure.
+
+I will also continue to add cookbook pages for other algorithms, such as kernels and regressions to the cookbook.
 
 ### Other contributions
+
+- Removed HAVE_EIGEN3 macros Shogun-wise ([#3092](https://github.com/shogun-toolbox/shogun/pull/3092)).
+- Fixed `shogun/mathematics/` warnings ([#3185](https://github.com/shogun-toolbox/shogun/pull/3185)).
+- Added assertation in `CCHAIDTree` class ([#3395](https://github.com/shogun-toolbox/shogun/pull/3395))
 
 ### Appendix: timeline
 
 **Week1: May 23rd – May 29th**
 - Download and installation of `Cereal` serialization library to Shogun.
 -	The prototype of new  `linalg` library witwh CPU dot method on vectors.
--	Cookbooks: hierarchical clustering and quadratic discriminant analysis.
+-	Cookbook: hierarchical clustering and quadratic discriminant analysis.
 
 **Week2: May 30th – Jun 5th**
 -	`SGVector` dot operation with CPU `Eigen3` library and GPU `ViennaCL` library.
 -	Added singleton for `Linalg` class in `init.h` and `init.cpp`.
--	Cookbooks: multiclass logistic regression and multiclass linear machine.
+-	Cookbook: multiclass logistic regression and multiclass linear machine.
 
 **Week3: Jun 6th – Jun 12th**
 -	`SGVector` sum operation with CPU `Eigen3` library and GPU `ViennaCL` library.
 -	Benchmark of new `linalg` methods.
--	Cookbooks: ecoc and CARTree.
+-	Cookbook: ecoc and CARTree.
 
 **Week4: Jun 13th – Jun 19th**  
 -	Integrated CPU and GPU vector data structure in `SGVector` class and GPU data storage modules.
--	Cookbooks: shareboost, relaxed tree and kmeans.
+-	Cookbook: shareboost, relaxed tree and kmeans.
 
 **Week5: Jun 20th – Jun 26th**
 -	Finished new `linalg` method implementation modules with vector dot method with `Eigen3` and `ViennaCL` library.
--	Cookbooks: Gaussian process classifier. CHAIDTree.
+-	Cookbook: Gaussian process classifier. CHAIDTree.
 -	Cookbook: split classifiers into binary and multi-class.
 
 **Week6: Jun 27th  - Jul 3rd**
 -	Finished  `to_gpu` and `from_gpu` methods with `VienaCL` library.
 -	Doxygens of new `linalg` library
 -	Refactored linalg vector `add`, `mean`, `sum`, `max`, `range_fill`, `scale` methods 
--	Cookbooks: Multi-class linear discriminant analysis classifier.
+-	Cookbook: Multi-class linear discriminant analysis classifier.
 
 **Week7: Jul 4th – Jul 10th**
 -	Unit-tests of new `linalg` library.
@@ -77,7 +118,7 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
 **Week12: Aug 8th – Aug 14th** 
 -	Added `SGMatrix` serialization methods
 -	READMEs for `linalg` library and serialization framework
--	Cookbooks: `CHAIDtress` and `CARTree` revisit.
+-	Cookbook: `CHAIDtress` and `CARTree` revisit.
 
 **Week13: Aug 15th – Aug 23th**
 -	Peer review: code and README of `Any`/`Tag` framework and plugin module
