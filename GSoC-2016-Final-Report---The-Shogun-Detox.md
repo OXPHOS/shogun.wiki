@@ -7,10 +7,13 @@ Organization: Shogun
 Mentors: Heiko Strathmann, lambday, wiking
 
 ###Synopsis
-As a powerful machine learning toolkit, Shogun was achieved by the efforts of many developers. However, this also implicates the trouble with Shogun: some parts of the codes are outdated, or less optimized, and codes between modules are not unified. The problems dampen the developers’ experience with Shogun, and can lead to the obstruction for further implementations. Thus, my project was focusing on clean-up and refactoring the codes of Shogun. I focused on the two important modules of Shogun – linear algebra library (refer as `linalg` library below) as the computational core for machine learning libraries, and serialization framework, for the fast and easy serialization of Shogun data. 
+As a powerful machine learning toolkit, Shogun was achieved by the efforts of many developers. However, this also implicates the trouble with Shogun: some parts of the codes are outdated, or less optimized, and codes between modules are not unified. The problems dampen the developers’ experience with Shogun, and can lead to the obstruction for further implementations. Thus, my project was focusing on clean-up and refactoring the codes of Shogun. I focused on the two important modules of Shogun – linear algebra library as the computational core for machine learning libraries, and serialization framework, for the fast and easy serialization of Shogun data. 
 
 ### Table of Contents
 - [Refactor linear algebra library](#refactor-linear-algebra-library)
+  - [Framework](#framework)
+  - [Linear algebra operations](#linear-algebra-operations)
+  - [Future work](#future-work)
 - [Refactor serialization framework](#refactor-serialization-framework)
 - [Add cookbook for Shogun](#add-cookbook-for-shogun)
   - [Submitted cookbook pages](#submitted-cookbook-pages)
@@ -20,6 +23,20 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
 - [Acknowledgement](#acknowledgement)
 
 ### Refactor linear algebra library
+
+Shogun's internal linear algebra library (refers as `linalg`library below) serves as the computational core for Shogun's machine learning libraries. However, the old `linalg` is not well-organized, and many operations that should be implemented in `linalg` are implemented in individual classes. The project here is to work out a new `linalg` framework and migrate the linear algebra methods back into `linalg` library. Also, we aim to refactor the new `linalg` library to be plugin-based, which will allow the developers to add external `linalg` libraries easily.
+
+#### Framework
+
+The new `linalg` library, founded in [PR3317](https://github.com/shogun-toolbox/shogun/pull/3317), supports CPU and GPU backend linear algebra operations with `Eigen3` and `Viennacl` libraries, and allows the easy plugin of other linear algebra libraries. However, users can and can only register one CPU backend, and/or one GPU backend library at one time, as the `linalg` library backend class `SGLinalg` is designed as singleton.
+
+The `linalg` library provides a unified interface for all the `linalg` methods implemented in `linalg` namespace. Users need to include `shogun/mathematics/linag/LinalgNameSpace.h` header file in the class and call `linalg::method(arg1, arg2, ..)` to run the `linalg` operations. `Linalg` library will infer the backend to use by the location (CPU/GPU) the data is stored at.
+
+The backends are implemented 
+
+#### Linear algebra operations 
+
+#### Future work
 
 ### Refactor serialization framework
 
