@@ -32,7 +32,7 @@ The new `linalg` library, founded in [PR3317](https://github.com/shogun-toolbox/
 
 The `linalg` library provides a unified interface for all the `linalg` methods implemented in `linalg` namespace. Users need to include `shogun/mathematics/linag/LinalgNameSpace.h` header file in the class and call `linalg::method(arg1, arg2, ..)` to run the `linalg` operations. `Linalg` library will infer the backend to use by the location (CPU/GPU) the data is stored at.
 
-The backends are implemented 
+The operations are implemented in each backend class with the same base backend class `LinalgBackendBase.h` 
 
 #### Linear algebra operations 
 
@@ -44,7 +44,7 @@ The old Shogun serialization framework is redundant and hard to read. We want to
 
 To implement `Cereal` serialization library into Shogun, I added a `Cereal` check in `CMakeLists` and provided the download path of `Cereal` in `.cmake` files: [#3202](https://github.com/shogun-toolbox/shogun/pull/3202) and [#3397](https://github.com/shogun-toolbox/shogun/pull/3397).
 
-Most classes in Shogun are derived from `SGObject` class, which defines methods of registering parameters of the class to the parameter list, as well as the serialization of the data. To replace the serialization framework, I implemented serialization wrapper methods and serialization functions in `SGObject.cpp` and `Any.h`, the latter saves the parameter values registered by a `SGObject` class, in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375). There are also some basic data structures in Shogun that are not `SGObject`-based, such as `SGVector` and `SGMatrix`. I also implemented serialization methods in `SGVector` and `SGReferencedData` class (Shogun version of smart pointer object that works with C++0x) in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375), and in `SGMatrix` in [PR3412](https://github.com/shogun-toolbox/shogun/pull/3412). The unit-tests of `SGObject-Any-SGVector-SGReferencedData` can be found in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375).
+Most classes in Shogun are based on `SGObject` class, which defines methods of registering parameters of the class to the parameter list, as well as the serialization of the data. To replace the serialization framework, I implemented serialization wrapper methods and serialization functions in `SGObject.cpp` and `Any.h`, the latter saves the parameter values registered by a `SGObject` class, in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375). There are also some basic data structures in Shogun that are not `SGObject`-based, such as `SGVector` and `SGMatrix`. I also implemented serialization methods in `SGVector` and `SGReferencedData` class (Shogun version of smart pointer object that works with C++0x) in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375), and in `SGMatrix` in [PR3412](https://github.com/shogun-toolbox/shogun/pull/3412). The unit-tests of `SGObject-Any-SGVector-SGReferencedData` can be found in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375).
 
 With the implementations, one can serialize `SGObject`-based classes in Shogun into XML, JSON or Binary files with (here I use JSON as example):
 ```cpp
