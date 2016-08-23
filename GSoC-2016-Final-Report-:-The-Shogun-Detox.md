@@ -1,7 +1,7 @@
 ##GSoC 2016 Final Report: The Shogun Detox
 
 **Name:** Pan Deng <br>
-**Organization:** The Shogun Machine Learning Toolbox <br>
+**Organization:** Shogun Machine Learning Toolbox <br>
 **Mentors:** Heiko Strathmann, lambday, wiking
 
 ###Synopsis
