@@ -23,7 +23,8 @@ The `Cereal` serialization framework in SHOGUN uses the new tag parameter framew
 - `Cereal` serialization library is required for SHOGUN compilation. If `Cereal` is not found, SHOGUN will automatically download the library to `third_party/`.
 
 - SHOGUN now supports the serialization of data into 3 formats: binary, XML, and JSON archives. The 3 pairs of save/load methods can be called by:
-```
+
+```cpp
 save_binary(filename);
 load_binary(filename);
 
@@ -36,7 +37,7 @@ load_xml(filename);
 
 - All parameters saved in tag parameter list for one `SGObject` can be saved and load by:
 
-```
+```cpp
 SGObject obj_save;
 obj_save.save_json(filename);
 
@@ -52,7 +53,7 @@ obj_load.load_json(filename);
  is derived from CSGObject and used for `Cereal` serialization unit tests. 
  We also use `CCerealObject` here to show how to serialize `SGObject` in SHOGUN.
  
- In `CCerealObject`, we initialize a member `SGVector<float64_t> m_vector` and register it to the parameter list in constructors:
+ In `CCerealObject` class, we initialize a member `SGVector<float64_t> m_vector` and register it to the parameter list in constructors:
  
  ```cpp
  #include <shogun/base/SGObject.h>
@@ -203,5 +204,5 @@ Both `SGVector` and `SGMatirx` are derived from `SGReferencedData` class.
 
 - `SGReferencedData` archives whether `ref_counting` is on by saving `true`/`false`, and the `ref_counting` value if `m_refcount != NULL`, i.e. `ref_counting` is on.
 
-- `SGVector` and `SGMatrix` archive `ref_counting` value by calling base class load/save methods: `cereal::base_class<SGReferencedData>(this)` ([Introduction](http://uscilab.github.io/cereal/inheritance.html)).
+- `SGVector` and `SGMatrix` archive `ref_counting` value by calling base class load/save methods: `cereal::base_class<SGReferencedData>(this)` ([See introduction](http://uscilab.github.io/cereal/inheritance.html)).
 For `SGVector`, length and vector values are archived, while for `SGMatrix`, row number, column number, and matrix values in `T* matrix` are archived. Data of `complex128_t` type is casted to `float64_t` type before archiving.
