@@ -44,7 +44,7 @@ Currently the `linalg` library supports the following linear algebra operation w
 |[3335](https://github.com/shogun-toolbox/shogun/pull/3335), [3359](https://github.com/shogun-toolbox/shogun/pull/3359), [3387](https://github.com/shogun-toolbox/shogun/pull/3387), [3391](https://github.com/shogun-toolbox/shogun/pull/3391) | `linalg::add()`. In-place add is available.  |
 |[3334](https://github.com/shogun-toolbox/shogun/pull/3334) | `linalg::mean()` |
 |[3336](https://github.com/shogun-toolbox/shogun/pull/3336) | `linalg::max()`|
-|[3340](https://github.com/shogun-toolbox/shogun/pull/3340) | `linalg::range_fill()`. Only works for `SGVector`. |
+|[3340](https://github.com/shogun-toolbox/shogun/pull/3340) | `linalg::range_fill()`. Only works for `Eigen3` library. |
 |[3344](https://github.com/shogun-toolbox/shogun/pull/3344), [3382](https://github.com/shogun-toolbox/shogun/pull/3382), [3400](https://github.com/shogun-toolbox/shogun/pull/3400), [3403](https://github.com/shogun-toolbox/shogun/pull/3403) | `linalg::sum()`, `linalg::rowwise_sum()`, `linalg::colwise_sum()`. <br> The sum methods can operate with matrix blocks and have flag parameter `no_diag`. |
 |[3350](https://github.com/shogun-toolbox/shogun/pull/3350) | `linalg::set_const()` |
 |[3358](https://github.com/shogun-toolbox/shogun/pull/3358) | `linalg:scale()` |
