@@ -1,6 +1,7 @@
 ##GSoC 2016 Final Report - The Shogun Detox
-####Name: Pan Deng
-####Organization: Shogun
+Name: Pan Deng
+Organization: Shogun
+Mentors: Heiko Strathmann, lambday, wiking
 
 ###Synopsis
 As a powerful machine learning toolkit, Shogun was achieved by the efforts of many developers. However, this also implicates the trouble with Shogun: some parts of the codes are outdated, or less optimized, and codes between modules are not unified. The problems dampen the developers’ experience with Shogun, and can lead to the obstruction for further implementations. Thus, my project was focusing on clean-up and refactoring the codes of Shogun. I focused on the two important modules of Shogun – linear algebra library (refer as `linalg` library below) as the computational core for machine learning libraries, and serialization framework, for the fast and easy serialization of Shogun data. 
@@ -8,25 +9,39 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
 ### Table of Contents
 - [Refactor linear algebra library](#refactor-linear-algebra-library)
 - [Refactor serialization framework](#refactor-serialization-framework)
-  - [Motivation](#motivation)
 - [Add cookbook for Shogun](#add-cookbook-for-shogun)
-  - [Motivation](#motivation)
-  - [Results](#results)
-  - [Future work](#future-work)
+  - [Submitted cookbook pages](#submitted-cookbook-pages)
+  - [Unfinished cookbook pages](#unfinished-cookbook-pages)
 - [Other contributions](#other-contributions)
 - [Appendix: timeline](#appendix-timeline)
 
 ### Refactor linear algebra library
 
 ### Refactor serialization framework
-#### Motivation
+
+The old Shogun serialization framework is redundant and hard to read. We want to switch to a new serialization framework that is light and fast, with [`Cereal`](http://uscilab.github.io/cereal/index.html) serialization library. For this project, I first modified the `CMake` files and enabled automatic download and installation of `Cereal` library in Shogun. I also implemented the revised `Cereal` library into Shogun classes with the new `Tag`- parameter framework (work of [sanuj](https://github.com/sanuj) and [lisitsyn](https://github.com/lisitsyn)). 
+
+To implement `Cereal` serialization library into Shogun, I added a `Cereal` check in `CMakeLists` and provided the download path of `Cereal` in `.cmake` files: [#3202](https://github.com/shogun-toolbox/shogun/pull/3202) and [#3397](https://github.com/shogun-toolbox/shogun/pull/3397).
+
+Most classes in Shogun are derived from `SGObject` class, which defines methods of registering parameters of the class to the parameter list, as well as the serialization of the data. To replace the serialization framework, I implemented serialization wrapper methods and serialization functions in `SGObject.cpp` and `Any.h`, the latter saves the parameter values registered by a `SGObject` class, in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375). There are also some basic data structures in Shogun that are not `SGObject`-based, such as `SGVector` and `SGMatrix`. I also implemented serialization methods in `SGVector` and `SGReferencedData` class (Shogun version of smart pointer object that works with C++0x) in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375), and in `SGMatrix` in [PR3412](https://github.com/shogun-toolbox/shogun/pull/3412). The unit-tests of `SGObject-Any-SGVector-SGReferencedData` can be found in [PR3375](https://github.com/shogun-toolbox/shogun/pull/3375).
+
+With the implementations, one can serialize `SGObject`-based classes in Shogun into XML, JSON or Binary files with (here I use JSON as example):
+```cpp
+SGObject obj_save;
+obj_save.save_json(filename);
+
+SGObject obj_load;
+obj_load.load_json(filename);
+```
+One can find detailed introduction to the serialization framework in the [README file](https://github.com/OXPHOS/shogun/wiki/README_cereal).
+
+There is also unfinished work with the serialization project. One is to support the serialization of all data types and data structures in `SGObject` parameter list, `Any.h`, as shown in [PR3418](https://github.com/shogun-toolbox/shogun/pull/3418). The explicit listing strategy I am currently using is too verbose to read. 
+
 ### Add cookbook for Shogun
 
-#### Motivation
+To interpret Shogun's functions to the users, I worked on the Shogun cookbook project, writing API examples that cover major Shogun machine learning algorithms in all target languages with Shogun's meta language and a sphinx-based API documentation system. The goal is to have a cookbook with all algorithms in Shogun, and the current one looks like [this](http://shogun.ml/cookbook/latest/).
 
-To illustrate Shogun's functions to the users, I worked on the Shogun cookbook project, writing API examples that cover major Shogun machine learning algorithms in all target languages with Shogun's meta language and a sphinx-based API documentation system. The goal is to have a cookbook with all algorithms in Shogun, and the current one looks like [this](http://shogun.ml/cookbook/latest/).
-
-#### Results
+#### Submitted cookbook pages
 
 I submitted the following cookbook pages with integration test datasets:
 
@@ -50,17 +65,18 @@ I submitted the following cookbook pages with integration test datasets:
 
 I also refactored the structure of the cookbook with PRs: [#3297](https://github.com/shogun-toolbox/shogun/pull/3397), [#104](https://github.com/shogun-toolbox/shogun-data/pull/104)
 
-#### Future work
+#### Unfinished cookbook pages
 
-Finish the two undergoing cookbook pages: CHAID tree classifier ([#3303](https://github.com/shogun-toolbox/shogun/pull/3303), dataset [#119](https://github.com/shogun-toolbox/shogun-data/pull/119)) and CARTree classifier ([#3282](https://github.com/shogun-toolbox/shogun/pull/3282), dataset [#120](https://github.com/shogun-toolbox/shogun-data/pull/120)). The two examples can be translated to C++ from meta-language and generate the correct results, while fail JAVA and some other languages. I am still looking into the reason for the failure.
+Finish the two undergoing cookbook pages: CHAID tree classifier ([PR3303](https://github.com/shogun-toolbox/shogun/pull/3303), dataset [PR119](https://github.com/shogun-toolbox/shogun-data/pull/119)) and CARTree classifier ([PR3282](https://github.com/shogun-toolbox/shogun/pull/3282), dataset [PR120](https://github.com/shogun-toolbox/shogun-data/pull/120)). The two examples can be translated to C++ from meta-language and generate the correct results, while fail JAVA and some other languages. I am still looking into the reason for the failure.
 
 I will also continue to add cookbook pages for other algorithms, such as kernels and regressions to the cookbook.
 
 ### Other contributions
 
-- Removed HAVE_EIGEN3 macros Shogun-wise ([#3092](https://github.com/shogun-toolbox/shogun/pull/3092)).
-- Fixed `shogun/mathematics/` warnings ([#3185](https://github.com/shogun-toolbox/shogun/pull/3185)).
-- Added assertation in `CCHAIDTree` class ([#3395](https://github.com/shogun-toolbox/shogun/pull/3395))
+- Removed HAVE_EIGEN3 macros Shogun-wise ([PR3092](https://github.com/shogun-toolbox/shogun/pull/3092)).
+- Fixed `shogun/mathematics/` warnings ([PR3185](https://github.com/shogun-toolbox/shogun/pull/3185)).
+- Added assertation in `CCHAIDTree` class ([PR3395](https://github.com/shogun-toolbox/shogun/pull/3395))
+- Added new `CQDA` class constructor ([PR3233](https://github.com/shogun-toolbox/shogun/pull/3223))
 
 ### Appendix: timeline
 
