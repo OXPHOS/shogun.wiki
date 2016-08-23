@@ -20,7 +20,6 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
   - [Unfinished cookbook pages](#unfinished-cookbook-pages)
 - [Other contributions](#other-contributions)
 - [Appendix: timeline](#appendix-timeline)
-- [Acknowledgement](#acknowledgement)
 
 ### Refactor linear algebra library
 
@@ -28,15 +27,33 @@ Shogun's internal linear algebra library (refers as `linalg`library below) serve
 
 #### Framework
 
-The new `linalg` library, founded in [PR3317](https://github.com/shogun-toolbox/shogun/pull/3317), supports CPU and GPU backend linear algebra operations with `Eigen3` and `Viennacl` libraries, and allows the easy plugin of other linear algebra libraries. However, users can and can only register one CPU backend, and/or one GPU backend library at one time, as the `linalg` library backend class `SGLinalg` is designed as singleton.
+The new `linalg` library supports CPU and GPU backend linear algebra operations with `Eigen3` and `Viennacl` libraries, and allows the easy plugin of other linear algebra libraries. However, users can and can only register one CPU backend, and/or one GPU backend library at one time, as the `linalg` library backend class `SGLinalg` is designed as singleton.
 
 The `linalg` library provides a unified interface for all the `linalg` methods implemented in `linalg` namespace. Users need to include `shogun/mathematics/linag/LinalgNameSpace.h` header file in the class and call `linalg::method(arg1, arg2, ..)` to run the `linalg` operations. `Linalg` library will infer the backend to use by the location (CPU/GPU) the data is stored at.
 
-The operations are implemented in each backend class with the same base backend class `LinalgBackendBase.h` 
+The operations are implemented in each backend class with the same base class `LinalgBackendBase.h` and overrode the base methods. for GPU backends, `to_gpu` and `from_gpu` methods must be implemented, as required by the base class `LinalgBackendGPUBase.h`.
+
+The framework of the new `linalg` library was created in [PR3317](https://github.com/shogun-toolbox/shogun/pull/3317) and [PR3348](https://github.com/shogun-toolbox/shogun/pull/3348). Minor updates are made in the following PRs: [#3346](https://github.com/shogun-toolbox/shogun/pull/3346), [#3351](https://github.com/shogun-toolbox/shogun/pull/3351), [#3363](https://github.com/shogun-toolbox/shogun/pull/3363), [#3367](https://github.com/shogun-toolbox/shogun/pull/3367), [#3369](https://github.com/shogun-toolbox/shogun/pull/3369), [#3383](https://github.com/shogun-toolbox/shogun/pull/3383), [#3392](https://github.com/shogun-toolbox/shogun/pull/3392), [#3404](https://github.com/shogun-toolbox/shogun/pull/3404). 
 
 #### Linear algebra operations 
 
+Currently the `linalg` library supports the following linear algebra operation with `SGVector` and `SGMatrix` using `Eigen3` or `ViennaCL` libraries:
+
+| Pull requests | Descriptions                |
+|:---------------- |:--------------------------- |
+|[3335](https://github.com/shogun-toolbox/shogun/pull/3335), [3359](https://github.com/shogun-toolbox/shogun/pull/3359), [3387](https://github.com/shogun-toolbox/shogun/pull/3387), [3391](https://github.com/shogun-toolbox/shogun/pull/3391) | `linalg::add()`. In-place add is available.  |
+|[3334](https://github.com/shogun-toolbox/shogun/pull/3334) | `linalg::mean()` |
+|[3336](https://github.com/shogun-toolbox/shogun/pull/3336) | `linalg::max()`|
+|[3340](https://github.com/shogun-toolbox/shogun/pull/3340) | `linalg::range_fill()`. Only works for `SGVector`. |
+|[3344](https://github.com/shogun-toolbox/shogun/pull/3344), [3382](https://github.com/shogun-toolbox/shogun/pull/3382), [3400](https://github.com/shogun-toolbox/shogun/pull/3400), [3403](https://github.com/shogun-toolbox/shogun/pull/3403) | `linalg::sum()`, `linalg::rowwise_sum()`, `linalg::colwise_sum()`. <br> The sum methods can operate with matrix blocks and have flag parameter `no_diag`. |
+|[3350](https://github.com/shogun-toolbox/shogun/pull/3350) | `linalg::set_const()` |
+|[3358](https://github.com/shogun-toolbox/shogun/pull/3358) | `linalg:scale()` |
+
 #### Future work
+
+- Migrate other `linalg` methods to the new library and remove the old methods.
+- Migrate `linalg` methods in `SGVector`, `SGMatrix` and other classes to the new `linalg` library and remove the old methods.
+- Enable the `linalg` operations with other CPU or GPU backends.
 
 ### Refactor serialization framework
 
@@ -161,7 +178,3 @@ I will also continue to add cookbook pages for other algorithms, such as kernels
 **Week13: Aug 15th – Aug 23th**
 -	Peer review: code and README of `Tag`-parameter framework and plugin module by Sanuj
 -	GSoC16 summary
-
-### Acknowledgement
-
-Thanks my mentors: Heiko, Lambday and Wiking for all the discussions and comments! You're just so patient with me :). Thanks Sorig and Lisitsyn with the help on cookbook and serialization, and Thanks Lea for organizing the whole process! I am glad to have Sanuj, Saurabh7 and c4goldsw as my peers for the summer of coding!
