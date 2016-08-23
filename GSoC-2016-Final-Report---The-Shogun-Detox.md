@@ -1,6 +1,9 @@
 ##GSoC 2016 Final Report - The Shogun Detox
+
 Name: Pan Deng
+
 Organization: Shogun
+
 Mentors: Heiko Strathmann, lambday, wiking
 
 ###Synopsis
@@ -14,6 +17,7 @@ As a powerful machine learning toolkit, Shogun was achieved by the efforts of ma
   - [Unfinished cookbook pages](#unfinished-cookbook-pages)
 - [Other contributions](#other-contributions)
 - [Appendix: timeline](#appendix-timeline)
+- [Acknowledgement](#acknowledgement)
 
 ### Refactor linear algebra library
 
@@ -124,21 +128,23 @@ I will also continue to add cookbook pages for other algorithms, such as kernels
 -	Serialization of class `SGObject` with `Cereal` library.
 
 **Week10: Jul 25th – Jul 31st** 
--	Had SGObejct-Any-SGVector-SGReference data serialization working at local
+-	Had SGObejct-Any-SGVector-SGReference data serialization working at local.
 -	Finished `inplace add` and `mean` methods working with `SGVector` and `SGMatrix` to the new `linalg` library.
 
 **Week11: Aug 1st – Aug 7th**
--	Had SGObejct-Any-SGVector-SGReference data serialization working on travis
--	Added unit-tests for serialization
+-	Had SGObejct-Any-SGVector-SGReference data serialization working on travis.
+-	Added unit-tests for serialization.
 -	Merged `block sum`, `scale`, `set_const` and `range_fill` methods working with `SGVector` and `SGMatrix` to the new `linalg` library.
 
 **Week12: Aug 8th – Aug 14th** 
--	Added `SGMatrix` serialization methods
--	READMEs for `linalg` library and serialization framework
+-	Added `SGMatrix` serialization methods.
+-	READMEs for `linalg` library and serialization framework.
 -	Cookbook: `CHAIDtress` and `CARTree` revisit.
 
 **Week13: Aug 15th – Aug 23th**
--	Peer review: code and README of `Any`/`Tag` framework and plugin module
+-	Peer review: code and README of `Tag`-parameter framework and plugin module by Sanuj
 -	GSoC16 summary
 
+### Acknowledgement
 
+Thanks my mentors: Heiko, Lambday and Wiking for all the discussions and comments! You're just so patient with me :). Thanks Sorig and Lisitsyn with the help on cookbook and serialization, and Thanks Lea for organizing the whole process! I am glad to have Sanuj, Saurabh7 and c4goldsw as my peers for the summer of coding!
