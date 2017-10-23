@@ -3,13 +3,13 @@
 #### Table of Contents
 
 - [Motivation](#motivation)
-- [For SHOGUN developers](#for-shogun-developers)
-  - [Examples] (#examples)
-- [For serialization framework developers] (#for-serialization-framework-developers)
-  - [Serialization interface] (#serialization-interface)
-  - [Serialization methods in `SGObject`] (#serialization-methods-in-sgobject)
-  - [Serialization methods in `Any`] (#serialization-methods-in-any)
-  - [Serialization methods in `SGVector`, `SGMatirx` and `SGReferencedData`] (#serialization-methods-in-sgvector-sgmatrix-and-sgreferenceddata)
+- [For SHOGUN developers](README_cereal#for-shogun-developers)
+  - [Examples](README_cereal#examples)
+- [For serialization framework developers](README_cereal#for-serialization-framework-developers)
+  - [Serialization interface](README_cereal#serialization-interface)
+  - [Serialization methods in `SGObject`](README_cereal#serialization-methods-in-sgobject)
+  - [Serialization methods in `Any`](README_cereal#serialization-methods-in-any)
+  - [Serialization methods in `SGVector`, `SGMatirx` and `SGReferencedData`](README_cereal#serialization-methods-in-sgvector-sgmatrix-and-sgreferenceddata)
 
 
 ### Motivation
