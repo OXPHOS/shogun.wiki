@@ -2,16 +2,16 @@
 
 #### Table of Contents
 
-- [Motivation](#motivation)
-- [For SHOGUN developers](#for-shogub-developers)
-  - [Setting `linalg` backend] (#setting-linalg-backend)
-  - [Using `linalg` operations] (#using-linalg-operations)
-  - [Examples] (#Examples)
-- [For `linalg` developers] (#for-linalg-developers)
-  - [Understanding operation interface `LinalgNameSpace.h`] (#understanding-operation-interface-linalgnamespace.h)
-  - [Understanding backend interfaces] (#Understanding backend interfaces)
-  - [Understanding operation implementations of different backends] (#understanding-operation-implementations-of-different-backends)
-  - [Extend external libraries] (#extend-external-libraries)
+- [Motivation](README_linalg#Motivation)
+- [For SHOGUN developers](README_linalg#for-shogun-developers)
+  - [Setting `linalg` backend](README_linalg#setting-linalg-backend)
+  - [Using `linalg` operations](README_linalg#using-linalg-operations)
+  - [Examples](README_linalg#Examples)
+- [For `linalg` developers](README_linalg#for-linalg-developers)
+  - [Understanding operation interface `LinalgNamespace.h`](README_linalg#understanding-operation-interface-linalgnamespace.h)
+  - [Understanding backend interfaces](README_linalg#Understanding-backend-interfaces)
+  - [Understanding operation implementations of different backends](README_linalg#understanding-operation-implementations-of-different-backends)
+  - [Extend external libraries](README_linalg#extend-external-libraries)
 
 ### Motivation
 
@@ -27,9 +27,9 @@ For Shogun maintainers, however, the usage of different external libraries for d
 - It is also somewhat frustrating for a _new_ developer who has to invest significant amount of time and effort to learn each of these external APIs _just_ to add a new algorithm in Shogun.
 
 
-### Features of internal linear algebra library
+#### Features of internal linear algebra library
 
-Shogun's **internal linear algebra library** (will be referred as `linalg` hereinafter) is a work-in-progress attempt to overcome these issues. We designed `linalg` as a modularized internal **header only** library in order to
+Shogun's **internal linear algebra library** (will be referred as `linalg` hereinafter) is a work-in-progress attempt to overcome these issues. We designed `linalg` as a modularized internal library in order to
 
 - provide a uniform API for Shogun developers to choose any supported backend without having to worry about the syntactical differences in the external libraries' operations,
 - have the backend set for each operations at compile-time (for lesser runtime overhead) and therefore intended to be used internally by Shogun developers,
@@ -41,11 +41,11 @@ Users can switch between `linalg` backends via global variable `sg_linalg`.
 - Shogun uses `Eigen3` backend as default linear algebra backend.
 - Enabling of GPU backend allows the data transfer between CPU and GPU, as well as the operations on GPU. `ViennaCL`(GPU) backend can be enabled by assigning new `ViennaCL` backend class to `sg_linalg` or canceled by:
 ```
-   sg_linalg->set_gpu_backend(new LinalgBackendViennaCL());
-   sg_linalg->set_gpu_backend(nullptr);
+    sg_linalg->set_gpu_backend(new LinalgBackendViennaCL());
+    sg_linalg->set_gpu_backend(nullptr);
 ```
 
-- Though backends can be extended, only one CPU backend and one GPU backend are allowed to be registered each time. 
+- Though backends can be extended, only one CPU backend and one GPU backend are allowed to be registered each time.
 
 #### Using `linalg` operations
 `linalg` library works for both `SGVectors` and `SGMatrices`. The operations can be called by:
@@ -55,33 +55,51 @@ Users can switch between `linalg` backends via global variable `sg_linalg`.
 shogun::linalg::operation(args)
 ```
 
-- To use `linalg` operations on GPU data (vectors or matrices) and transfer data between GPU, one can call `to_gpu` and `from_gpu` methods. The methods return results as new instances.
+- To use `linalg` operations on GPU data (vectors or matrices) and transfer data between GPU, one can call `to_gpu` and `from_gpu` methods. Users should pre-allocate memory to complete the transfer.
 
-  ```
-  auto result = linalg::to_gpu(arg)
-  auto result = linalg::from_gpu(arg_on_gpu)
-  ```
-- The `to_gpu` method will return the original CPU vector or matrix if no GPU backend is available. The `from_gpu` method will return the input argument if it is already on CPU and raise error if no GPU backend is available anymore.
+```
+    // Pre-allocate SGVectors a, b, and c
+    SGVector<int32_t> a(size), b, c;
 
-- The status of data can be checked by: `data.on_gpu()`. `True` means the data is on GPU and `false` means the data is on CPU.
+    // Initialize SGVector a
+    // SGVectors and SGMatrices are initialized on CPU by default
+    a.range_fill(0);
+
+    // Copy values from CPU SGVector(a) to GPU SGVector(b) by pre-assigned GPU backend
+    // If SGVector a is already on GPU: no operation will be done
+    // If there is no GPU backend available: shallow copy a to b
+    to_gpu(a, b);
+
+    // Copy values from GPU SGVector(b) to CPU SGVector(c) by pre-assigned GPU backend
+    // If SGVector a is already on CPU: no operation will be done
+    // If there is no GPU backend available: raise error
+    from_gpu(b, c);
+
+    // Transfer values from CPU to GPU
+    to_gpu(a);
+```
+
+- `to_gpu` method and `from_gpu` methods are atomic.
 
 - The operations will be carried out on GPU __only if__ the data passed to the operations are on GPU __and__ GPU backend is registered: `sg_linalg->get_gpu_backend() == true`. The `linalg` will be conducted on CPU if the data is on CPU.
 
-- `linalg` will report errors if the data is on GPU but no GPU backend is available anymore. Errors will also occur when an operation requires multiple inputs but the inputs are not on the same backend. 
+- The operations will be carried out on GPU __only if__ the data passed to the operations are on GPU __and__ GPU backend is registered: `sg_linalg->get_gpu_backend() == true`. The `linalg` will be conducted on CPU if the data is on CPU.
 
-- A warning will be generated if an operation is not available on specific backend.
+- `linalg` will report errors if the data is on GPU but no GPU backend is available anymore. Errors will also occur when an operation requires multiple inputs but the inputs are not on the same backend.
+
+- The status of data can be checked by: `data.on_gpu()`. `True` means the data is on GPU and `false` means the data is on CPU.
 
 #### Examples
 
  Here we show how to do vector dot with `linalg` library operations on CPU and GPU.
- 
+
 ```
 // CPU dot operation
 
 #include <shogun/lib/SGVector.h>
 #include <shogun/mathematics/linalg/LinalgNamespace.h>
 
-using namesapce shogun;
+using namespace shogun;
 
 // Create SGVectors
 const index_t size = 3;
@@ -111,11 +129,11 @@ a.range_fill(0);
 b.range_fill(0);
 
 // Transfer vectors to GPU
-a_gpu = linalg::to_gpu(a);
-b_gpu = linalg::to_gpu(b);
+linalg::to_gpu(a, a_gpu);
+linalg::to_gpu(b, b_gpu);
 
 // run dot operation
-auto result = linalg::dot(a_gpu, b_gpu);`
+auto result = linalg::dot(a_gpu, b_gpu);
 ```
 If the result is a vector or matrix, it needs to be transferred back
 ```
@@ -133,23 +151,24 @@ SGVector<float32_t> a(5), a_gpu;
 a.range_fill(0);
 
 // Transfer the vector to gpu
-a_gpu = linalg::to_gpu(a);
+linalg::to_gpu(a, a_gpu);
 
 // Run scale operation and transfer the result back to CPU
 auto result_gpu = linalg::scale(a_gpu, 0.3);
-auto result = linalg::from_gpu(result_gpu);
+SGVector<float32_t> result;
+from_gpu(result_gpu, result);
 ```
 
 
 ### For `linalg` developers
-The structure of `linalg` consists of three groups of components:
+`linalg` consists of three groups of components:
 - The interface that decides which backend to use for each operation (`LinalgNameSpace.h`)
-- The structure serves as interface of backend libraries (`GPUMemory*.h`)
-- The operation implementations in each backend (`LinalgBackend*.h`). 
+- The structure serves as interface of GPU backend libraries (`GPUMemory*.h`)
+- The operation implementations in each backend (`LinalgBackend*.h`).
 
-#### Understanding operation interface `LinalgNameSpace.h`
+#### Understanding operation interface `LinalgNamespace.h`
 
-- `LinalgNameSpace.h` defines multiple `linalg` operation interfaces in namespace `linalg`. All operation methods will call `infer_backend()` method on the inputs, and decide the backend to call.
+- `LinalgNamespace.h` defines multiple `linalg` operation interfaces in namespace `linalg`. All operation methods will call `infer_backend()` method on the inputs, and decide the backend to call.
 
 #### Understanding backend interfaces
 
@@ -164,8 +183,8 @@ The GPU data is referred as `GPUMemoryBase` pointer once it is generated by `to_
 
 - `LinalgBackendGPUBase` has two pure virtual methods: `to_gpu()` and `from_gpu()`. `LinalgBackendViennaCL` and other user-defined GPU backend classes are required to be derived from `LinalgBackendGPUBase` class, and thus GPU transfer methods are required to be implemented.
 
-- `LinalgBackendEigen` and `LinalgBackendViennaCL*` classes provide the specific implementations of linear algebra operations with `Eigen3` library and `ViennaCL` library. 
+- `LinalgBackendEigen` and `LinalgBackendViennaCL*` classes provide the specific implementations of linear algebra operations with `Eigen3` library and `ViennaCL` library.
 
-#### Extend external libraries 
+#### Extend external libraries
 
-Current `linalg` framework allows easy addition of external linear algebra libraries. To add CPU-based algebra libraries, users just need to derive from `LinalgBackendBase` and re-implement the methods with new library. For GPU-based libraries, users need to add new class derived from `LinalgBackendGPUBase`, as well as the GPU memory library interface class derived from 'GPUMemoryBase` class.
+Current `linalg` framework allows easy addition of external linear algebra libraries. To add CPU-based algebra libraries, users just need to derive from `LinalgBackendBase` and re-implement the methods with new library. For GPU-based libraries, users need to add new class derived from `LinalgBackendGPUBase`, as well as the GPU memory library interface class derived from `GPUMemoryBase` class.
