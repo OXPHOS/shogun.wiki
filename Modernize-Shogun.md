@@ -26,12 +26,12 @@ set("seed", var)
 
 if no "seed": continue
 
-'''
-if get("seed") != None:
-    NewClass.set("seed", OldClass.get("seed")
-else:
-    NewClasee.set("seed", default)
-'''
+
+`if get("seed") != None:`
+    `NewClass.set("seed", OldClass.get("seed")`
+`else:`
+    `NewClasee.set("seed", default)`
+
 
 
 
