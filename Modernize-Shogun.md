@@ -1,11 +1,14 @@
-Std everything
+
+#### Std everything
 
 std::vector
 
 get rid of `cmath`
 
 
-PRNG - not consistent (cpp11)
+#### PRNG - not consistent (cpp11)
+
+Mock PRNG
 
 Unittest; meta-example
 
@@ -13,7 +16,7 @@ Current: 1 PRNG.
 
 **Every class has its own PRNG/seed**
 
-Get rid of the global PRNG. Implement in every high level class?
+Get rid of the global PRNG. Implement in every high-level class?
 
 Seed setting in hierarchical structures/classes
 
@@ -34,52 +37,59 @@ if no "seed": continue
 
 
 
+### `SG_REF`/`SG_UNREF`
+**Conclusion: `shared_ptr` everying**
 
-**`SG_REF`/`SG_UNREF`** Soeren
+stop passing the raw pointer around, automatic SG_REF/SG_UNREF
 
-automatic SG_REF/SG_UNREF
+ // smart pointer: SWIG problem
 
-smart pointer: SWIG problem
+ // GP: circular reference count
 
-GP: circular reference count
 
-Get rid of type information in Linalg/Feature/etc.
+#### Type free `Linalg`/`CFeature`/etc.
+**Conclusion: None**
 - Macro
 - Switch/case (low efficiency during cascade querying)
 - lazy evaluation of operations to solve the cascade problem (spark/TF)
-xtensor: header-only/view/lazy evaluation
-**`SG_Vector`/`SG_Matrix`**
 
-wrap memory without copying[https://github.com/apache/arrow]
+xtensor: header-only/view/lazy evaluation/broadcast
 
-to.numpyarray()
-to.pandasdf()
+Non-type vector and matrices
 
-distributed computing
+explicitly cast all features to double dense feature
 
-optimization
+whether to support other types or not?
+
+
+#### [wrap memory without copying](arrow.apache.org)
+**Conclusion: Switch to it!**
+
+`to.numpyarray()`
+`to.pandasdf()`
+
+#### distributed computing
+
+#### optimization
 SVMLight - licence problem. need to get rid of
 
-Parameter framework
+#### Parameter framework
 eg. 
 ```
 SVM_load()
 SVM_save()
 ```
 
-file system // (CFile, file*) //ipnut_stream
+#### I/O
+file system Cpp17 // `std::any` // `CFile`, `file*` // input_stream
 
-no CSVReader()
+no `CSVReader()`?
 
 either protobuf or arrow (type annotated)
 
-no data mangling in Shogun
 
 
 extend [tensorflow serving](https://github.com/Matleo/TensorflowServe/tree/master/Tensorflow_Serving)
 
-apple's coreML lib
+apple's coreML lib / Amazon framework
 
-explicitly cast all features to double dense feature
-
-whether to support other types or not?
