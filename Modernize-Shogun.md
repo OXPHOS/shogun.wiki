@@ -50,8 +50,7 @@ Get rid of type information in Linalg/Feature/etc.
 xtensor: header-only/view/lazy evaluation
 **`SG_Vector`/`SG_Matrix`**
 
-wrap memory without copying
-[https://github.com/apache/arrow]
+wrap memory without copying[https://github.com/apache/arrow]
 
 to.numpyarray()
 to.pandasdf()
