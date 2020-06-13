@@ -2,7 +2,7 @@
 
 **Name:** Pan Deng <br>
 **Organization:** Shogun Machine Learning Toolbox <br>
-**Mentors:** Heiko Strathmann, lambday, wiking
+**Mentors:** Heiko Strathmann, lambday, Viktor
 
 ### Synopsis
 As a powerful machine learning toolkit, Shogun was achieved by the efforts of many developers. However, this also implicates the trouble with Shogun: some parts of the codes are outdated, or less optimized, and codes between modules are not unified. The problems dampen the developers’ experience with Shogun, and can lead to the obstruction for further implementations. Thus, my project was focusing on clean-up and refactoring the codes of Shogun. I focused on the two important modules of Shogun – linear algebra library as the computational core for machine learning libraries, and serialization framework, for the fast and easy serialization of Shogun data. 
